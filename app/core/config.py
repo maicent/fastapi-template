@@ -18,10 +18,12 @@ class Settings(BaseSettings):
     CORS_ORIGINS: List[str] = ["*"]
     
     # 数据库配置 (示例，根据需要调整)
-    DATABASE_URL: str = "sqlite:///./flow.db"
+    # 从环境变量读取，无默认值，必须在.env中配置
+    DATABASE_URL: str
     
     # JWT配置 (如果需要认证)
-    SECRET_KEY: str = "your-secret-key-here-change-in-production"
+    # 从环境变量读取，无默认值，必须在.env中配置
+    SECRET_KEY: str
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     
